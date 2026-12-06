@@ -1,0 +1,40 @@
+<!-- <div class="task-form-container">
+  <div class="form-field">
+    <label class="field-label">Назва задачі:</label>
+    <input type="text" class="text-input">
+  </div>
+
+  <div class="form-field checkbox-field">
+    <label class="field-label">Виконано:</label>
+    <input type="checkbox" class="checkbox-input">
+  </div>
+
+  <button class="submit-button">
+    Зберегти
+  </button>
+</div> -->
+
+
+<div class="task-form-container">
+  <div class="form-field">
+    <label class="field-label">Назва задачі:</label>
+    <input
+      type="text"
+      class="text-input"
+      [value]="title()"
+      (input)="onTitleInput($event)" />
+  </div>
+
+  <div class="form-field checkbox-field">
+    <label class="field-label">Виконано:</label>
+    <input
+      type="checkbox"
+      class="checkbox-input"
+      [checked]="done()"
+      (change)="onDoneChange($event)" />
+  </div>
+
+  <button type="button" class="submit-button" (click)="onSave()">
+    Зберегти
+  </button>
+</div>

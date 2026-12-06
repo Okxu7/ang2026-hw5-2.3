@@ -3,7 +3,7 @@
   "version": 1,
   "newProjectRoot": "projects",
   "projects": {
-    "practice-2": {
+    "samples": {
       "projectType": "application",
       "schematics": {
         "@schematics/angular:class": {
@@ -81,10 +81,10 @@
           "builder": "@angular/build:dev-server",
           "configurations": {
             "production": {
-              "buildTarget": "practice-2:build:production"
+              "buildTarget": "samples:build:production"
             },
             "development": {
-              "buildTarget": "practice-2:build:development"
+              "buildTarget": "samples:build:development"
             }
           },
           "defaultConfiguration": "development"
@@ -113,5 +113,8 @@
         }
       }
     }
+  },
+  "cli": {
+    "analytics": "7ed42687-e926-4acf-a92c-d30b99cc6da6"
   }
 }

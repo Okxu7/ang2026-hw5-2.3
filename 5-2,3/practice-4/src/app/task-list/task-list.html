@@ -1,0 +1,89 @@
+<!-- <div class="task-list-container">
+  <h2 class="list-title">Список задач</h2>
+
+  <table class="task-table">
+    <thead>
+      <tr>
+        <th class="task-name-header">Назва</th>
+        <th class="status-column">Стан</th>
+        <th class="actions-column">Дії</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="task-name">Вивчити Angular</td>
+        <td class="status-cell">
+          <span class="status-badge completed">Виконано</span>
+        </td>
+        <td class="actions-cell">
+          <button class="edit-button">Редагувати</button>
+          <button class="delete-button">Видалити</button>
+        </td>
+      </tr>
+      <tr>
+        <td class="task-name">Створити компонент</td>
+        <td class="status-cell">
+          <span class="status-badge pending">Не виконано</span>
+        </td>
+        <td class="actions-cell">
+          <button class="edit-button">Редагувати</button>
+          <button class="delete-button">Видалити</button>
+        </td>
+      </tr>
+      <tr>
+        <td class="task-name">Налаштувати роутинг</td>
+        <td class="status-cell">
+          <span class="status-badge pending">Не виконано</span>
+        </td>
+        <td class="actions-cell">
+          <button class="edit-button">Редагувати</button>
+          <button class="delete-button">Видалити</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div> -->
+
+
+<div class="task-list-container">
+  <h2 class="list-title">Список задач</h2>
+
+  <table class="task-table">
+    <thead>
+      <tr>
+        <th class="task-name-header">Назва</th>
+        <th class="status-column">Стан</th>
+        <th class="actions-column">Дії</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (task of tasks; track task.id) {
+        <tr>
+          <td class="task-name">{{ task.name }}</td>
+          <td class="status-cell">
+            <span
+              class="status-badge"
+              [class.completed]="task.done"
+              [class.pending]="!task.done"
+              style="cursor: pointer;"
+              (click)="onToggle(task.id)">
+              {{ task.done ? 'Виконано' : 'Не виконано' }}
+            </span>
+          </td>
+          <td class="actions-cell">
+            <button type="button" class="edit-button" (click)="onEdit(task)">
+              Редагувати
+            </button>
+            <button type="button" class="delete-button" (click)="onDelete(task.id)">
+              Видалити
+            </button>
+          </td>
+        </tr>
+      } @empty {
+        <tr>
+          <td colspan="3" style="text-align: center;">Список задач порожній</td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</div>
